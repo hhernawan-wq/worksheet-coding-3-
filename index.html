@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Koding Anak Muslim: Worksheet Coding untuk Usia 3+</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-green: #2e7d32;
+            --light-green: #4caf50;
+            --gold: #ffd700;
+            --light-gold: #fff9c4;
+            --blue: #2196f3;
+            --light-blue: #e3f2fd;
+            --purple: #9c27b0;
+            --white: #ffffff;
+            --off-white: #f5f5f5;
+            --text-dark: #333333;
+            --text-light: #666666;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a472a 0%, #2e7d32 100%);
+            min-height: 100vh;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+        
+        .app-container {
+            max-width: 100%;
+            min-height: 100vh;
+            margin: 0 auto;
+            background-color: var(--off-white);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--primary-green), var(--light-green));
+            border-bottom: 5px solid var(--gold);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: "";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            font-size: 100px;
+            opacity: 0.1;
+            color: var(--white);
+            right: 20px;
+            top: 10px;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 2;
+        }
+        
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--gold);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            background-color: var(--white);
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--white);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .main-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            min-height: calc(100vh - 120px);
+        }
+        
+        .welcome-screen, .level-screen, .worksheet-screen, .completion-screen {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .screen-title {
+            font-size: 28px;
+            color: var(--primary-green);
+            margin-bottom: 20px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .screen-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background-color: var(--gold);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+        
+        .characters-row {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0 30px;
+            flex-wrap: wrap;
+        }
+        
+        .character {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            background: linear-gradient(145deg, var(--light-green), var(--primary-green));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            transform-style: preserve-3d;
+            animation: float 3s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Karakter Faceless Muslim dengan tema islami */
+        .character-faceless {
+            width: 50px;
+            height: 50px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .faceless-muslim {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--white);
+            position: relative;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .faceless-muslim::after {
+            content: '';
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            color: var(--primary-green);
+            font-size: 18px;
+        }
+        
+        .faceless-masjid {
+            width: 45px;
+            height: 45px;
+            background-color: var(--white);
+            position: relative;
+            border-radius: 5px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            overflow: hidden;
+        }
+        
+        .faceless-masjid::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 15px;
+            background-color: var(--primary-green);
+            border-radius: 5px 5px 0 0;
+        }
+        
+        .faceless-masjid::after {
+            content: '';
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            color: var(--primary-green);
+            font-size: 16px;
+            position: absolute;
+            top: 3px;
+        }
+        
+        .faceless-mushaf {
+            width: 35px;
+            height: 45px;
+            background-color: var(--white);
+            position: relative;
+            border-radius: 3px;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .faceless-mushaf::before {
+            content: '';
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            color: var(--primary-green);
+            font-size: 20px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .faceless-tasbih {
+            width: 45px;
+            height: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        
+        .faceless-tasbih::before {
+            content: '';
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            color: var(--white);
+            font-size: 20px;
+            position: absolute;
+            background-color: var(--primary-green);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .faceless-tasbih::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 5px;
+            background-color: var(--gold);
+            border-radius: 5px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .faceless-wudhu {
+            width: 40px;
+            height: 40px;
+            background-color: var(--white);
+            border-radius: 50%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .faceless-wudhu::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 20px;
+            background-color: var(--blue);
+            bottom: 0;
+        }
+        
+        .faceless-wudhu::after {
+            content: '';
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            color: var(--primary-green);
+            font-size: 18px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        /* Warna karakter berbeda-beda */
+        .character:nth-child(1) {
+            background: linear-gradient(145deg, var(--primary-green), #1b5e20);
+            animation-delay: 0.2s;
+        }
+        
+        .character:nth-child(2) {
+            background: linear-gradient(145deg, var(--blue), #0d47a1);
+            animation-delay: 0.4s;
+        }
+        
+        .character:nth-child(3) {
+            background: linear-gradient(145deg, var(--purple), #6a1b9a);
+            animation-delay: 0.6s;
+        }
+        
+        .character:nth-child(4) {
+            background: linear-gradient(145deg, var(--gold), #f57f17);
+            animation-delay: 0.8s;
+        }
+        
+        .character:nth-child(5) {
+            background: linear-gradient(145deg, #e65100, #ff9800);
+            animation-delay: 1s;
+        }
+        
+        .input-group {
+            width: 100%;
+            max-width: 400px;
+            margin: 20px 0;
+        }
+        
+        .input-label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 18px;
+            color: var(--primary-green);
+            font-weight: 600;
+        }
+        
+        .name-input {
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            border: 3px solid var(--light-green);
+            border-radius: 12px;
+            outline: none;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+        }
+        
+        .name-input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.2);
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+            margin: 10px;
+            min-width: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-green);
+            color: var(--white);
+            box-shadow: 0 4px 0 #1b5e20;
+        }
+        
+        .btn-primary:hover, .btn-primary:active {
+            background-color: #1b5e20;
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #1b5e20;
+        }
+        
+        .btn-level {
+            background-color: var(--blue);
+            color: var(--white);
+            box-shadow: 0 4px 0 #0d47a1;
+            margin: 10px;
+            width: 200px;
+        }
+        
+        .btn-level:hover, .btn-level:active {
+            background-color: #1976d2;
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #0d47a1;
+        }
+        
+        .btn-back {
+            background-color: var(--purple);
+            color: var(--white);
+            box-shadow: 0 4px 0 #6a1b9a;
+        }
+        
+        .btn-back:hover, .btn-back:active {
+            background-color: #7b1fa2;
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #6a1b9a;
+        }
+        
+        .btn-help {
+            background-color: var(--gold);
+            color: var(--text-dark);
+            box-shadow: 0 4px 0 #f57f17;
+        }
+        
+        .btn-help:hover, .btn-help:active {
+            background-color: #ffc107;
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #f57f17;
+        }
+        
+        .level-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+        
+        .level-row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .worksheet-container {
+            width: 100%;
+            background-color: var(--white);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            margin: 20px 0;
+            position: relative;
+            border: 3px solid var(--light-green);
+        }
+        
+        .worksheet-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            padding-bottom: 15px;
+            border-bottom: 2px dashed var(--light-green);
+        }
+        
+        .worksheet-title {
+            font-size: 24px;
+            color: var(--primary-green);
+        }
+        
+        .worksheet-info {
+            font-size: 18px;
+            color: var(--blue);
+            font-weight: 600;
+        }
+        
+        .worksheet-content {
+            margin: 25px 0;
+        }
+        
+        .coding-task {
+            margin: 25px 0;
+            padding: 20px;
+            background-color: var(--light-blue);
+            border-radius: 15px;
+            border-right: 5px solid var(--primary-green);
+        }
+        
+        .task-title {
+            font-size: 20px;
+            color: var(--primary-green);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .task-description {
+            font-size: 18px;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .task-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+        
+        .option-btn {
+            padding: 12px 20px;
+            font-size: 18px;
+            background-color: var(--white);
+            border: 3px solid var(--purple);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            min-width: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .option-btn:hover {
+            background-color: var(--purple);
+            color: var(--white);
+        }
+        
+        .option-btn.correct {
+            background-color: var(--light-green);
+            border-color: var(--light-green);
+            color: var(--white);
+            animation: pulse 0.5s;
+        }
+        
+        .option-btn.incorrect {
+            background-color: #f44336;
+            border-color: #f44336;
+            color: var(--white);
+            animation: shake 0.5s;
+        }
+        
+        .feedback-container {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 18px;
+            text-align: center;
+            font-weight: 600;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .feedback-correct {
+            background-color: rgba(76, 175, 80, 0.2);
+            color: var(--primary-green);
+            border: 2px solid var(--light-green);
+        }
+        
+        .feedback-incorrect {
+            background-color: rgba(244, 67, 54, 0.2);
+            color: #d32f2f;
+            border: 2px solid #f44336;
+        }
+        
+        .hint-container {
+            background-color: var(--light-gold);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+            border: 2px dashed var(--gold);
+            display: none;
+        }
+        
+        .hint-title {
+            font-size: 18px;
+            color: #f57f17;
+            margin-bottom: 10px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .hint-text {
+            font-size: 16px;
+            color: var(--text-dark);
+        }
+        
+        .completion-screen {
+            text-align: center;
+        }
+        
+        .completion-icon {
+            font-size: 80px;
+            color: var(--primary-green);
+            margin: 20px 0;
+        }
+        
+        .progress-container {
+            width: 100%;
+            max-width: 500px;
+            background-color: #e0e0e0;
+            height: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+            border: 2px solid var(--light-green);
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--light-green), var(--primary-green));
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 10px;
+        }
+        
+        .worksheet-counter {
+            font-size: 18px;
+            color: var(--text-light);
+            margin: 15px 0;
+            background-color: var(--light-blue);
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: 2px solid var(--blue);
+        }
+        
+        .answer-key {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: var(--light-gold);
+            border-radius: 10px;
+            border: 2px solid var(--gold);
+            display: none;
+        }
+        
+        .answer-key-title {
+            font-size: 18px;
+            color: #f57f17;
+            margin-bottom: 10px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .answer-key-text {
+            font-size: 16px;
+            color: var(--text-dark);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-light);
+            font-size: 14px;
+            border-top: 1px solid #ddd;
+            margin-top: auto;
+            width: 100%;
+            background-color: var(--off-white);
+        }
+        
+        .arabic-text {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 24px;
+            color: var(--primary-green);
+        }
+        
+        .islamic-pattern {
+            background-image: radial-gradient(circle, var(--light-green) 2px, transparent 2px);
+            background-size: 20px 20px;
+            opacity: 0.1;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        @media (max-width: 768px) {
+            .character {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .screen-title {
+                font-size: 24px;
+            }
+            
+            .worksheet-container {
+                padding: 15px;
+            }
+            
+            .btn {
+                padding: 12px 20px;
+                min-width: 150px;
+            }
+            
+            .worksheet-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .character-faceless {
+                transform: scale(0.8);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo-text {
+                font-size: 20px;
+            }
+            
+            .logo-img {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .screen-title {
+                font-size: 22px;
+            }
+            
+            .characters-row {
+                gap: 10px;
+            }
+            
+            .character {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .btn-level {
+                width: 160px;
+            }
+            
+            .option-btn {
+                min-width: 100px;
+                padding: 10px 15px;
+                font-size: 16px;
+            }
+            
+            .character-faceless {
+                transform: scale(0.7);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header dengan tema islami -->
+        <div class="header">
+            <div class="islamic-pattern"></div>
+            <div class="logo-container">
+                <img id="logoImg" class="logo-img" src="https://cdn.pixabay.com/photo/2016/11/21/15/58/mosque-1846120_1280.jpg" alt="Logo Koding Anak Muslim">
+                <div class="logo-text">Koding Anak Muslim</div>
+            </div>
+        </div>
+        
+        <!-- Main Screen -->
+        <div class="main-screen">
+            <!-- Welcome Screen -->
+            <div class="welcome-screen" id="welcomeScreen">
+                <h1 class="screen-title">Assalamu'alaikum! Selamat Belajar</h1>
+                <p style="font-size: 18px; text-align: center; margin-bottom: 20px; color: var(--text-light); max-width: 600px;">
+                    Aplikasi worksheet coding untuk anak muslim usia 3 tahun. Belajar logika pemrograman dengan kegiatan islami sehari-hari!
+                </p>
+                
+                <div class="characters-row">
+                    <div class="character">
+                        <div class="character-faceless">
+                            <div class="faceless-muslim"></div>
+                        </div>
+                    </div>
+                    <div class="character">
+                        <div class="character-faceless">
+                            <div class="faceless-masjid"></div>
+                        </div>
+                    </div>
+                    <div class="character">
+                        <div class="character-faceless">
+                            <div class="faceless-mushaf"></div>
+                        </div>
+                    </div>
+                    <div class="character">
+                        <div class="character-faceless">
+                            <div class="faceless-tasbih"></div>
+                        </div>
+                    </div>
+                    <div class="character">
+                        <div class="character-faceless">
+                            <div class="faceless-wudhu"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="childName" class="input-label">Masukkan Nama Anak:</label>
+                    <input type="text" id="childName" class="name-input" placeholder="Contoh: Ahmad" maxlength="20">
+                </div>
+                
+                <button class="btn btn-primary" id="startBtn">
+                    <i class="fas fa-play-circle"></i> Mulai Belajar
+                </button>
+            </div>
+            
+            <!-- Level Selection Screen -->
+            <div class="level-screen hidden" id="levelScreen">
+                <h1 class="screen-title">Pilih Level Kesulitan</h1>
+                <p id="greetingText" style="font-size: 18px; text-align: center; margin-bottom: 20px; color: var(--primary-green); font-weight: 600;"></p>
+                
+                <div class="characters-row">
+                    <div class="character">
+                        <div class="character-faceless">
+                            <div class="faceless-muslim"></div>
+                        </div>
+                    </div>
+                    <div class="character">
+                        <div class="character-faceless">
+                            <div class="faceless-masjid"></div>
+                        </div>
+                    </div>
+                    <div class="character">
+                        <div class="character-faceless">
+                            <div class="faceless-mushaf"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="level-container">
+                    <div class="level-row">
+                        <button class="btn btn-level" data-level="0">
+                            <i class="fas fa-star"></i> Level 0: Dasar
+                        </button>
+                        <button class="btn btn-level" data-level="1">
+                            <i class="fas fa-moon"></i> Level 1: Pemula
+                        </button>
+                    </div>
+                    <div class="level-row">
+                        <button class="btn btn-level" data-level="2">
+                            <i class="fas fa-sun"></i> Level 2: Menengah
+                        </button>
+                        <button class="btn btn-level" data-level="3">
+                            <i class="fas fa-mosque"></i> Level 3: Mahir
+                        </button>
+                    </div>
+                    <div class="level-row">
+                        <button class="btn btn-level" data-level="4">
+                            <i class="fas fa-kaaba"></i> Level 4: Advanced
+                        </button>
+                    </div>
+                </div>
+                
+                <button class="btn btn-back" id="backToWelcomeBtn">
+                    <i class="fas fa-arrow-left"></i> Kembali
+                </button>
+            </div>
+            
+            <!-- Worksheet Screen -->
+            <div class="worksheet-screen hidden" id="worksheetScreen">
+                <div class="worksheet-container">
+                    <div class="worksheet-header">
+                        <h2 class="worksheet-title" id="worksheetTitle">Worksheet #1</h2>
+                        <div class="worksheet-info">
+                            <span id="levelInfo">Level: Dasar</span> | 
+                            <span id="attemptsInfo">Percobaan: 0/3</span>
+                        </div>
+                    </div>
+                    
+                    <div class="worksheet-content">
+                        <div id="worksheetContent">
+                            <!-- Worksheet content will be loaded here -->
+                        </div>
+                        
+                        <div class="coding-task" id="currentTask">
+                            <!-- Task content will be loaded here -->
+                        </div>
+                        
+                        <div class="feedback-container" id="feedbackContainer">
+                            <!-- Feedback will be shown here -->
+                        </div>
+                        
+                        <div class="hint-container" id="hintContainer">
+                            <div class="hint-title">
+                                <i class="fas fa-lightbulb"></i> Petunjuk:
+                            </div>
+                            <div class="hint-text" id="hintText"></div>
+                        </div>
+                        
+                        <div class="answer-key" id="answerKeyContainer">
+                            <div class="answer-key-title">
+                                <i class="fas fa-key"></i> Kunci Jawaban:
+                            </div>
+                            <div class="answer-key-text" id="answerKeyText"></div>
+                        </div>
+                        
+                        <div class="task-options" id="taskOptions">
+                            <!-- Options will be loaded here -->
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; justify-content: space-between; margin-top: 30px; flex-wrap: wrap;">
+                        <button class="btn btn-back" id="backToLevelBtn">
+                            <i class="fas fa-exchange-alt"></i> Ganti Level
+                        </button>
+                        <button class="btn btn-help" id="helpBtn">
+                            <i class="fas fa-question-circle"></i> Butuh Bantuan?
+                        </button>
+                        <button class="btn btn-primary" id="nextBtn" disabled>
+                            <i class="fas fa-forward"></i> Lanjutkan
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="progress-container">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                
+                <div class="worksheet-counter" id="worksheetCounter">
+                    <i class="fas fa-book-open"></i> Worksheet 1 dari 25
+                </div>
+            </div>
+            
+            <!-- Completion Screen -->
+            <div class="completion-screen hidden" id="completionScreen">
+                <h1 class="screen-title">Maa Syaa Allah! 🎉</h1>
+                <div class="completion-icon">
+                    <div class="character-faceless" style="transform: scale(1.5);">
+                        <div class="faceless-muslim" style="background-color: var(--gold);"></div>
+                    </div>
+                </div>
+                <p id="completionMessage" style="font-size: 20px; text-align: center; margin-bottom: 20px; color: var(--text-dark); max-width: 600px;"></p>
+                
+                <div class="characters-row">
+                    <div class="character">
+                        <div class="character-faceless">
+                            <div class="faceless-muslim" style="background-color: var(--white);"></div>
+                        </div>
+                    </div>
+                    <div class="character">
+                        <div class="character-faceless">
+                            <div class="faceless-masjid" style="background-color: var(--white);"></div>
+                        </div>
+                    </div>
+                    <div class="character">
+                        <div class="character-faceless">
+                            <div class="faceless-mushaf" style="background-color: var(--white);"></div>
+                        </div>
+                    </div>
+                    <div class="character">
+                        <div class="character-faceless">
+                            <div class="faceless-tasbih"></div>
+                        </div>
+                    </div>
+                    <div class="character">
+                        <div class="character-faceless">
+                            <div class="faceless-wudhu" style="background-color: var(--white);"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin: 30px 0;">
+                    <button class="btn btn-primary" id="restartBtn">
+                        <i class="fas fa-redo"></i> Main Lagi
+                    </button>
+                    <button class="btn btn-back" id="backToLevelsFromCompletionBtn">
+                        <i class="fas fa-layer-group"></i> Pilih Level Lain
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            © 2023 Koding Anak Muslim - Worksheet Coding untuk Anak Muslim Usia 3+ | Bismillahirrahmanirrahim
+        </div>
+    </div>
+
+    <script>
+        // Data aplikasi
+        const appData = {
+            childName: '',
+            currentLevel: 0,
+            currentWorksheet: 0,
+            attempts: 0,
+            maxAttempts: 3,
+            totalWorksheets: 25,
+            worksheetsCompleted: 0,
+            showAnswerKey: false
+        };
+        
+        // Data worksheet berdasarkan level dengan tema islami
+        const worksheets = {
+            0: [
+                {
+                    title: "Mengenal Waktu Sholat",
+                    task: "Sholat Subuh dilakukan pada waktu...",
+                    options: ["<i class='fas fa-sun'></i> Pagi", "<i class='fas fa-sun'></i> Siang", "<i class='fas fa-moon'></i> Malam", "<i class='fas fa-cloud-sun'></i> Sore"],
+                    correct: 0,
+                    hint: "Sholat Subuh dilakukan saat pagi hari sebelum matahari terbit",
+                    answerKey: "Jawaban yang benar adalah Pagi. Sholat Subuh dikerjakan di waktu fajar hingga sebelum matahari terbit."
+                },
+                {
+                    title: "Warna Hijab",
+                    task: "Aisyah memakai hijab warna hijau. Warna hijau seperti apa?",
+                    options: ["<i class='fas fa-square' style='color:#2e7d32'></i> Hijau Tua", "<i class='fas fa-square' style='color:#4caf50'></i> Hijau Muda", "<i class='fas fa-square' style='color:#ff0000'></i> Merah", "<i class='fas fa-square' style='color:#0000ff'></i> Biru"],
+                    correct: 0,
+                    hint: "Hijau tua adalah warna hijau yang gelap",
+                    answerKey: "Jawaban yang benar adalah Hijau Tua. Hijau tua adalah warna hijau yang gelap seperti daun yang tua."
+                },
+                {
+                    title: "Urutan Berwudhu",
+                    task: "Apa yang pertama kali kita lakukan saat wudhu?",
+                    options: ["<i class='fas fa-face-smile'></i> Membasuh muka", "<i class='fas fa-hand'></i> Mencuci tangan", "<i class='fas fa-shoe-prints'></i> Mencuci kaki", "<i class='fas fa-head-side-virus'></i> Mengusap kepala"],
+                    correct: 1,
+                    hint: "Kita mulai dengan membaca niat dan mencuci tangan",
+                    answerKey: "Jawaban yang benar adalah Mencuci tangan. Urutan wudhu yang benar: 1. Membaca niat, 2. Mencuci tangan, 3. Berkumur, 4. Membasuh muka."
+                },
+                {
+                    title: "Hitung Kismis",
+                    task: "Ada berapa kismis untuk berbuka puasa? 🍇🍇🍇",
+                    options: ["2", "3", "4", "5"],
+                    correct: 1,
+                    hint: "Hitung satu per satu: satu, dua, tiga",
+                    answerKey: "Jawaban yang benar adalah 3 buah kismis."
+                },
+                {
+                    title: "Arah Kiblat",
+                    task: "Ke mana arah kita sholat?",
+                    options: ["<i class='fas fa-arrow-up'></i> Utara", "<i class='fas fa-arrow-right'></i> Timur", "<i class='fas fa-kaaba'></i> Ka'bah", "<i class='fas fa-arrow-down'></i> Selatan"],
+                    correct: 2,
+                    hint: "Kita sholat menghadap Ka'bah",
+                    answerKey: "Jawaban yang benar adalah Ka'bah. Umat muslim sholat menghadap kiblat yaitu Ka'bah di Mekah."
+                }
+            ],
+            1: [
+                {
+                    title: "Urutan Makan",
+                    task: "Apa yang kita ucapkan sebelum makan?",
+                    options: ["Alhamdulillah", "Bismillah", "Astaghfirullah", "Subhanallah"],
+                    correct: 1,
+                    hint: "Kita mengucapkan Bismillah sebelum mulai makan",
+                    answerKey: "Jawaban yang benar adalah Bismillah. Kita mengucapkan 'Bismillah' sebelum makan dan 'Alhamdulillah' setelah selesai."
+                },
+                {
+                    title: "Pola Azan",
+                    task: "Lanjutkan penggalan azan: Allahu Akbar, Allahu Akbar, ...",
+                    options: ["Ashhadu alla ilaha illallah", "Allahu Akbar", "Hayya 'alash shalah", "La ilaha illallah"],
+                    correct: 0,
+                    hint: "Setelah Allahu Akbar diulang, kemudian Ashhadu alla ilaha illallah",
+                    answerKey: "Jawaban yang benar adalah 'Ashhadu alla ilaha illallah' (Aku bersaksi tiada Tuhan selain Allah)."
+                },
+                {
+                    title: "Logika Sederhana",
+                    task: "Jika mendengar azan, kita bersiap untuk sholat. Azan berkumandang, jadi kita...",
+                    options: ["Tidur", "Bermain", "Bersiap sholat", "Makan"],
+                    correct: 2,
+                    hint: "Apa yang kita lakukan saat mendengar azan?",
+                    answerKey: "Jawaban yang benar adalah Bersiap sholat. Ketika mendengar azan, kita sebaiknya bersiap untuk melaksanakan sholat."
+                },
+                {
+                    title: "Pengelompokan",
+                    task: "Manakah yang bukan termasuk huruf hijaiyah?",
+                    options: ["<span class='arabic-text'>أ</span> Alif", "<span class='arabic-text'>ب</span> Ba", "A", "<span class='arabic-text'>ت</span> Ta"],
+                    correct: 2,
+                    hint: "Huruf 'A' adalah huruf latin, bukan hijaiyah",
+                    answerKey: "Jawaban yang benar adalah 'A'. Huruf 'A' adalah huruf latin, sedangkan Alif, Ba, dan Ta adalah huruf hijaiyah."
+                },
+                {
+                    title: "Urutan Wudhu Lengkap",
+                    task: "Urutkan tata cara wudhu: 1. Membasuh muka, 2. ... , 3. Mengusap kepala, 4. Mencuci kaki",
+                    options: ["Membaca niat", "Mencuci tangan sampai siku", "Berkumur", "Mencuci tangan"],
+                    correct: 1,
+                    hint: "Setelah membasuh muka, kita mencuci tangan sampai siku",
+                    answerKey: "Jawaban yang benar adalah Mencuci tangan sampai siku. Urutan wudhu: 1. Niat, 2. Mencuci tangan, 3. Berkumur, 4. Membasuh muka, 5. Mencuci tangan sampai siku, 6. Mengusap kepala, 7. Mencuci kaki."
+                }
+            ],
+            2: [
+                {
+                    title: "Pola Tasbih",
+                    task: "Lanjutkan pola: Subhanallah, Alhamdulillah, Allahu Akbar, ...",
+                    options: ["Subhanallah", "Astaghfirullah", "La ilaha illallah", "Bismillah"],
+                    correct: 0,
+                    hint: "Pola diulang: Subhanallah, Alhamdulillah, Allahu Akbar, kemudian kembali ke Subhanallah",
+                    answerKey: "Jawaban yang benar adalah Subhanallah. Pola tasbih: Subhanallah (33x), Alhamdulillah (33x), Allahu Akbar (33x)."
+                },
+                {
+                    title: "Pengurutan",
+                    task: "Urutkan sholat wajib dari awal hari: Maghrib, Isya, Subuh, Dzuhur, Ashar",
+                    options: ["Subuh → Dzuhur → Ashar → Maghrib → Isya", "Dzuhur → Subuh → Ashar → Maghrib → Isya", "Maghrib → Isya → Subuh → Dzuhur → Ashar", "Ashar → Dzuhur → Subuh → Maghrib → Isya"],
+                    correct: 0,
+                    hint: "Dimulai dari sholat Subuh di pagi hari",
+                    answerKey: "Jawaban yang benar adalah Subuh → Dzuhur → Ashar → Maghrib → Isya. Ini adalah urutan sholat wajib 5 waktu."
+                },
+                {
+                    title: "Pasangan Logis",
+                    task: "Apa yang biasa dipasangkan dengan sajadah?",
+                    options: ["Sapu", "Mukena", "Piring", "Buku"],
+                    correct: 1,
+                    hint: "Saat sholat, kita menggunakan sajadah dan mukena",
+                    answerKey: "Jawaban yang benar adalah Mukena. Sajadah dan mukena adalah perlengkapan sholat."
+                },
+                {
+                    title: "Mencari Perbedaan",
+                    task: "Manakah yang berbeda dari yang lain?",
+                    options: ["<i class='fas fa-mosque'></i> Masjid", "<i class='fas fa-school'></i> Sekolah", "<i class='fas fa-home'></i> Rumah", "<i class='fas fa-store'></i> Toko"],
+                    correct: 0,
+                    hint: "Hanya masjid yang khusus untuk ibadah",
+                    answerKey: "Jawaban yang benar adalah Masjid. Masjid adalah tempat ibadah khusus, sedangkan lainnya adalah tempat umum."
+                },
+                {
+                    title: "Urutan Cerita",
+                    task: "Apa yang terjadi setelah adzan Subuh berkumandang?",
+                    options: ["Orang tidur", "Orang sarapan", "Orang sholat Subuh", "Orang pergi kerja"],
+                    correct: 2,
+                    hint: "Setelah adzan, kita melaksanakan sholat",
+                    answerKey: "Jawaban yang benar adalah Orang sholat Subuh. Setelah adzan berkumandang, umat muslim melaksanakan sholat."
+                }
+            ],
+            3: [
+                {
+                    title: "Pola Rakaat Sholat",
+                    task: "Sholat Maghrib memiliki pola rakaat: 2, 2, ... Berapa rakaat terakhir?",
+                    options: ["1", "2", "3", "4"],
+                    correct: 2,
+                    hint: "Sholat Maghrib: 2 rakaat, 2 rakaat, 3 rakaat",
+                    answerKey: "Jawaban yang benar adalah 3. Sholat Maghrib: 2 rakaat (sunah), 2 rakaat (wajib), 3 rakaat (wajib)."
+                },
+                {
+                    title: "Klasifikasi Makanan",
+                    task: "Kelompokkan: Mana saja makanan halal?",
+                    options: ["Ayam, Sapi, Ikan", "Babi, Anjing, Kucing", "Anggur, Apel, Pisang", "Susu, Madu, Kurma"],
+                    correct: 0,
+                    hint: "Ayam, sapi, dan ikan adalah makanan halal",
+                    answerKey: "Jawaban yang benar adalah Ayam, Sapi, Ikan. Semuanya adalah hewan halal untuk dimakan."
+                },
+                {
+                    title: "Sebab-Akibat",
+                    task: "Jika waktu sholat tiba, kita harus sholat. Waktu Dzuhur tiba, berarti...",
+                    options: ["Kita tidur", "Kita makan", "Kita sholat Dzuhur", "Kita bermain"],
+                    correct: 2,
+                    hint: "Jika waktu sholat tiba, kita melaksanakan sholat tersebut",
+                    answerKey: "Jawaban yang benar adalah Kita sholat Dzuhur. Ketika waktu sholat Dzuhur tiba, kita wajib melaksanakannya."
+                },
+                {
+                    title: "Urutan Berpakaian",
+                    task: "Apa langkah pertama memakai baju muslim?",
+                    options: ["Memakai sarung", "Memakai baju koko", "Memakai peci", "Memakai sandal"],
+                    correct: 1,
+                    hint: "Kita memakai baju koko terlebih dahulu",
+                    answerKey: "Jawaban yang benar adalah Memakai baju koko. Urutan: baju koko, sarung, peci."
+                },
+                {
+                    title: "Logika Waktu",
+                    task: "Jika sholat Jumat dilaksanakan saat Dzuhur, dan sekarang waktu Dzuhur di hari Jumat, maka...",
+                    options: ["Waktu sholat Ashar", "Waktu sholat Jumat", "Waktu sholat Subuh", "Waktu sholat Isya"],
+                    correct: 1,
+                    hint: "Sholat Jumat menggantikan sholat Dzuhur di hari Jumat",
+                    answerKey: "Jawaban yang benar adalah Waktu sholat Jumat. Di hari Jumat, sholat Dzuhur digantikan dengan sholat Jumat."
+                }
+            ],
+            4: [
+                {
+                    title: "Pola Doa Harian",
+                    task: "Lanjutkan pola doa: Saat makan: Bismillah, Saat tidur: Bismika Allahumma, Saat bepergian: ...",
+                    options: ["Bismillah", "Subhanallah", "Alhamdulillah", "Astaghfirullah"],
+                    correct: 0,
+                    hint: "Doa bepergian juga dimulai dengan Bismillah",
+                    answerKey: "Jawaban yang benar adalah Bismillah. Doa bepergian: 'Bismillahi tawakkaltu 'alallah'."
+                },
+                {
+                    title: "Algoritma Sholat",
+                    task: "Apa yang terjadi setelah perintah: 'Jika mendengar iqamah, berdiri. Jika mendengar adzan, bersiap.'?",
+                    options: ["Selalu berdiri", "Selalu bersiap", "Berdiri saat iqamah, bersiap saat adzan", "Bersiap saat iqamah, berdiri saat adzan"],
+                    correct: 2,
+                    hint: "Perintah berbeda untuk adzan dan iqamah",
+                    answerKey: "Jawaban yang benar adalah Berdiri saat iqamah, bersiap saat adzan. Iqamah adalah tanda sholat akan dimulai, maka kita berdiri."
+                },
+                {
+                    title: "Debugging Wudhu",
+                    task: "Ali belajar urutan wudhu: 'Tangan, muka, kepala, kaki'. Manakah yang salah dalam urutan Ali?",
+                    options: ["Urutan sudah benar", "Kepala harus sebelum muka", "Kaki harus sebelum kepala", "Tangan harus terakhir"],
+                    correct: 0,
+                    hint: "Cek urutan wudhu yang benar: tangan, muka, kepala, kaki",
+                    answerKey: "Jawaban yang benar adalah Urutan sudah benar. Urutan Ali sudah tepat: tangan → muka → kepala → kaki."
+                },
+                {
+                    title: "Kondisional Puasa",
+                    task: "Jika sehat dan sudah baligh, wajib puasa. Jika sakit atau belum baligh, tidak wajib puasa. Ahmad sehat dan sudah 10 tahun, apa yang dia lakukan?",
+                    options: ["Puasa", "Tidak puasa", "Puasa setengah hari", "Tidak tahu"],
+                    correct: 0,
+                    hint: "Ahmad sehat dan sudah baligh (umur 10 tahun termasuk baligh)",
+                    answerKey: "Jawaban yang benar adalah Puasa. Karena Ahmad sehat dan sudah baligh, maka wajib berpuasa."
+                },
+                {
+                    title: "Algoritma Zakat",
+                    task: "Untuk menghitung zakat: 1. Hitung harta, 2. ... , 3. Jika mencapai nisab, bayar 2.5%, 4. Berikan kepada mustahik",
+                    options: ["Tidur", "Hitung nisab", "Buang harta", "Bersihkan harta"],
+                    correct: 1,
+                    hint: "Setelah menghitung harta, kita hitung apakah mencapai nisab",
+                    answerKey: "Jawaban yang benar adalah Hitung nisab. Nisab adalah batas minimum harta yang wajib dizakati."
+                }
+            ]
+        };
+        
+        // Level names
+        const levelNames = ["Dasar", "Pemula", "Menengah", "Mahir", "Advanced"];
+        
+        // DOM Elements
+        const welcomeScreen = document.getElementById('welcomeScreen');
+        const levelScreen = document.getElementById('levelScreen');
+        const worksheetScreen = document.getElementById('worksheetScreen');
+        const completionScreen = document.getElementById('completionScreen');
+        
+        const childNameInput = document.getElementById('childName');
+        const startBtn = document.getElementById('startBtn');
+        const backToWelcomeBtn = document.getElementById('backToWelcomeBtn');
+        const backToLevelBtn = document.getElementById('backToLevelBtn');
+        const backToLevelsFromCompletionBtn = document.getElementById('backToLevelsFromCompletionBtn');
+        const levelButtons = document.querySelectorAll('.btn-level');
+        const greetingText = document.getElementById('greetingText');
+        
+        const worksheetTitle = document.getElementById('worksheetTitle');
+        const levelInfo = document.getElementById('levelInfo');
+        const attemptsInfo = document.getElementById('attemptsInfo');
+        const worksheetContent = document.getElementById('worksheetContent');
+        const currentTask = document.getElementById('currentTask');
+        const taskOptions = document.getElementById('taskOptions');
+        const feedbackContainer = document.getElementById('feedbackContainer');
+        const hintContainer = document.getElementById('hintContainer');
+        const hintText = document.getElementById('hintText');
+        const answerKeyContainer = document.getElementById('answerKeyContainer');
+        const answerKeyText = document.getElementById('answerKeyText');
+        const helpBtn = document.getElementById('helpBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        
+        const progressBar = document.getElementById('progressBar');
+        const worksheetCounter = document.getElementById('worksheetCounter');
+        
+        const completionMessage = document.getElementById('completionMessage');
+        const restartBtn = document.getElementById('restartBtn');
+        
+        const logoImg = document.getElementById('logoImg');
+        
+        // Logo upload handler
+        logoImg.addEventListener('click', function() {
+            const islamicLogos = [
+                "https://cdn.pixabay.com/photo/2016/11/21/15/58/mosque-1846120_1280.jpg",
+                "https://cdn.pixabay.com/photo/2016/09/10/11/41/mosque-1659519_1280.jpg",
+                "https://cdn.pixabay.com/photo/2017/04/03/03/21/mosque-2197232_1280.jpg"
+            ];
+            
+            const currentSrc = logoImg.src;
+            let newIndex = islamicLogos.findIndex(src => src === currentSrc) + 1;
+            if (newIndex >= islamicLogos.length) newIndex = 0;
+            
+            logoImg.src = islamicLogos[newIndex];
+            showTemporaryMessage("Logo diganti! Bismillah...");
+        });
+        
+        // Event Listeners
+        startBtn.addEventListener('click', function() {
+            const name = childNameInput.value.trim();
+            if (name) {
+                appData.childName = name;
+                greetingText.textContent = `Assalamu'alaikum, ${appData.childName}! Pilih level yang ingin kamu coba:`;
+                showScreen(levelScreen);
+            } else {
+                showTemporaryMessage("Silakan masukkan nama terlebih dahulu!");
+                childNameInput.focus();
+            }
+        });
+        
+        backToWelcomeBtn.addEventListener('click', function() {
+            showScreen(welcomeScreen);
+        });
+        
+        backToLevelBtn.addEventListener('click', function() {
+            showScreen(levelScreen);
+            resetWorksheetProgress();
+        });
+        
+        backToLevelsFromCompletionBtn.addEventListener('click', function() {
+            showScreen(levelScreen);
+            resetWorksheetProgress();
+        });
+        
+        levelButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const level = parseInt(this.getAttribute('data-level'));
+                appData.currentLevel = level;
+                appData.currentWorksheet = 0;
+                appData.attempts = 0;
+                loadWorksheet();
+                showScreen(worksheetScreen);
+            });
+        });
+        
+        helpBtn.addEventListener('click', function() {
+            hintContainer.style.display = 'block';
+            showTemporaryMessage("Petunjuk ditampilkan! Insya Allah membantu...");
+        });
+        
+        nextBtn.addEventListener('click', function() {
+            if (appData.currentWorksheet < worksheets[appData.currentLevel].length - 1) {
+                appData.currentWorksheet++;
+                appData.attempts = 0;
+                loadWorksheet();
+            } else {
+                // Level selesai, tampilkan screen completion
+                showCompletionScreen();
+            }
+        });
+        
+        restartBtn.addEventListener('click', function() {
+            resetWorksheetProgress();
+            showScreen(welcomeScreen);
+        });
+        
+        // Functions
+        function showScreen(screen) {
+            // Sembunyikan semua screen
+            welcomeScreen.classList.add('hidden');
+            levelScreen.classList.add('hidden');
+            worksheetScreen.classList.add('hidden');
+            completionScreen.classList.add('hidden');
+            
+            // Tampilkan screen yang dipilih
+            screen.classList.remove('hidden');
+        }
+        
+        function loadWorksheet() {
+            const level = appData.currentLevel;
+            const worksheetIndex = appData.currentWorksheet;
+            const worksheet = worksheets[level][worksheetIndex];
+            
+            // Update UI informasi
+            worksheetTitle.textContent = `Worksheet #${worksheetIndex + 1}: ${worksheet.title}`;
+            levelInfo.textContent = `Level: ${levelNames[level]}`;
+            attemptsInfo.textContent = `Percobaan: ${appData.attempts}/${appData.maxAttempts}`;
+            
+            // Update worksheet counter dan progress bar
+            const progress = ((worksheetIndex + 1) / worksheets[level].length) * 100;
+            progressBar.style.width = `${progress}%`;
+            worksheetCounter.innerHTML = `<i class="fas fa-book-open"></i> Worksheet ${worksheetIndex + 1} dari ${worksheets[level].length}`;
+            
+            // Konten worksheet
+            worksheetContent.innerHTML = `
+                <h3 style="color: var(--primary-green); margin-bottom: 10px; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-info-circle"></i> Instruksi:
+                </h3>
+                <p style="font-size: 18px; color: var(--text-dark);">
+                    Pilih jawaban yang benar dengan menekan salah satu tombol di bawah. 
+                    Kamu punya ${appData.maxAttempts} kesempatan untuk menjawab.
+                </p>
+            `;
+            
+            // Konten task
+            currentTask.innerHTML = `
+                <div class="task-title">
+                    <i class="fas fa-tasks"></i> ${worksheet.title}
+                </div>
+                <div class="task-description">${worksheet.task}</div>
+            `;
+            
+            // Opsi jawaban
+            taskOptions.innerHTML = '';
+            worksheet.options.forEach((option, index) => {
+                const optionBtn = document.createElement('button');
+                optionBtn.className = 'option-btn';
+                optionBtn.innerHTML = option;
+                optionBtn.dataset.index = index;
+                
+                optionBtn.addEventListener('click', function() {
+                    checkAnswer(parseInt(this.dataset.index));
+                });
+                
+                taskOptions.appendChild(optionBtn);
+            });
+            
+            // Reset feedback dan hint
+            feedbackContainer.className = 'feedback-container';
+            feedbackContainer.innerHTML = '';
+            feedbackContainer.style.display = 'none';
+            
+            hintContainer.style.display = 'none';
+            hintText.textContent = worksheet.hint;
+            
+            answerKeyContainer.style.display = 'none';
+            answerKeyText.textContent = worksheet.answerKey;
+            
+            // Reset next button
+            nextBtn.disabled = true;
+            nextBtn.innerHTML = '<i class="fas fa-forward"></i> Lanjutkan';
+            
+            // Reset help button
+            helpBtn.disabled = false;
+            
+            // Jika sudah salah 3x, tampilkan kunci jawaban
+            if (appData.attempts >= appData.maxAttempts) {
+                showAnswerKey();
+            }
+        }
+        
+        function checkAnswer(selectedIndex) {
+            const level = appData.currentLevel;
+            const worksheetIndex = appData.currentWorksheet;
+            const worksheet = worksheets[level][worksheetIndex];
+            
+            // Nonaktifkan semua tombol opsi
+            const optionButtons = document.querySelectorAll('.option-btn');
+            optionButtons.forEach(btn => {
+                btn.disabled = true;
+                btn.style.cursor = 'not-allowed';
+            });
+            
+            // Tampilkan feedback
+            feedbackContainer.style.display = 'flex';
+            
+            if (selectedIndex === worksheet.correct) {
+                // Jawaban benar
+                optionButtons[selectedIndex].classList.add('correct');
+                feedbackContainer.className = 'feedback-container feedback-correct';
+                feedbackContainer.innerHTML = '<i class="fas fa-star"></i> Maa Syaa Allah! Jawaban kamu benar!';
+                
+                // Aktifkan tombol next
+                nextBtn.disabled = false;
+                
+                // Update worksheets completed
+                appData.worksheetsCompleted++;
+            } else {
+                // Jawaban salah
+                appData.attempts++;
+                attemptsInfo.textContent = `Percobaan: ${appData.attempts}/${appData.maxAttempts}`;
+                
+                optionButtons[selectedIndex].classList.add('incorrect');
+                feedbackContainer.className = 'feedback-container feedback-incorrect';
+                feedbackContainer.innerHTML = `<i class="fas fa-redo"></i> Belum tepat. Coba lagi! (Percobaan ${appData.attempts}/${appData.maxAttempts})`;
+                
+                // Tampilkan hint setelah kesalahan pertama
+                if (appData.attempts === 1) {
+                    hintContainer.style.display = 'block';
+                }
+                
+                // Jika sudah salah 3x, tampilkan kunci jawaban
+                if (appData.attempts >= appData.maxAttempts) {
+                    showAnswerKey();
+                    feedbackContainer.innerHTML = '<i class="fas fa-key"></i> Kamu sudah mencoba 3 kali. Lihat kunci jawaban di bawah.';
+                } else {
+                    // Aktifkan kembali tombol opsi untuk mencoba lagi
+                    setTimeout(() => {
+                        optionButtons.forEach(btn => {
+                            btn.disabled = false;
+                            btn.style.cursor = 'pointer';
+                            
+                            // Hanya reset kelas untuk tombol yang salah
+                            if (btn.classList.contains('incorrect')) {
+                                btn.classList.remove('incorrect');
+                            }
+                        });
+                        feedbackContainer.style.display = 'none';
+                    }, 1500);
+                }
+            }
+        }
+        
+        function showAnswerKey() {
+            answerKeyContainer.style.display = 'block';
+            nextBtn.disabled = false;
+            nextBtn.innerHTML = '<i class="fas fa-forward"></i> Lanjut ke Worksheet Berikutnya';
+            helpBtn.disabled = true;
+            
+            // Tampilkan jawaban yang benar pada opsi
+            const level = appData.currentLevel;
+            const worksheetIndex = appData.currentWorksheet;
+            const worksheet = worksheets[level][worksheetIndex];
+            
+            const optionButtons = document.querySelectorAll('.option-btn');
+            optionButtons[worksheet.correct].classList.add('correct');
+        }
+        
+        function showCompletionScreen() {
+            const completionRate = Math.round((appData.worksheetsCompleted / appData.totalWorksheets) * 100);
+            completionMessage.textContent = `Alhamdulillah, ${appData.childName}! Kamu telah menyelesaikan level ${levelNames[appData.currentLevel]}. Kamu berhasil menyelesaikan ${appData.worksheetsCompleted} dari ${appData.totalWorksheets} worksheet (${completionRate}%). Terus semangat belajar!`;
+            showScreen(completionScreen);
+        }
+        
+        function resetWorksheetProgress() {
+            appData.currentWorksheet = 0;
+            appData.attempts = 0;
+            appData.worksheetsCompleted = 0;
+            appData.showAnswerKey = false;
+        }
+        
+        function showTemporaryMessage(message) {
+            // Buat elemen pesan sementara
+            const messageEl = document.createElement('div');
+            messageEl.innerHTML = `<i class="fas fa-info-circle"></i> ${message}`;
+            messageEl.style.cssText = `
+                position: fixed;
+                top: 100px;
+                left: 50%;
+                transform: translateX(-50%);
+                background-color: var(--primary-green);
+                color: var(--white);
+                padding: 12px 24px;
+                border-radius: 10px;
+                z-index: 1000;
+                font-weight: 600;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+                animation: fadeInOut 2s ease;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            `;
+            
+            document.body.appendChild(messageEl);
+            
+            // Hapus pesan setelah 2 detik
+            setTimeout(() => {
+                messageEl.remove();
+            }, 2000);
+        }
+        
+        // Tambahkan style untuk animasi fadeInOut
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeInOut {
+                0% { opacity: 0; top: 80px; }
+                20% { opacity: 1; top: 100px; }
+                80% { opacity: 1; top: 100px; }
+                100% { opacity: 0; top: 120px; }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Inisialisasi aplikasi
+        resetWorksheetProgress();
+        showScreen(welcomeScreen);
+    </script>
+</body>
+</html>
